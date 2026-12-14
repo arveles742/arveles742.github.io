@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARVELES 742 NETWORK</title>
+<style>
+:root{--bg:#3e4637;--win:#4c5844;--dark:#282e22;--hi:#889180;--txt:#d8ded3;--dim:#a0aa95;--gold:#c4b550}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font:15px/1.6 Verdana,Tahoma,sans-serif;padding:24px 12px}
+main{max-width:720px;margin:auto}
+.win,.btn,.tabs a{background:var(--win);border:2px solid;border-color:var(--hi) var(--dark) var(--dark) var(--hi)}
+.win{padding:10px;margin-bottom:16px}
+h2{font-size:14px;margin-bottom:10px}
+.box{background:var(--bg);border:2px solid;border-color:var(--dark) var(--hi) var(--hi) var(--dark);padding:18px}
+h1{font-size:clamp(28px,8vw,52px);line-height:1.1;color:var(--gold);text-shadow:3px 3px var(--dark);margin-bottom:12px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px}
+.tabs a,.btn{color:var(--txt);text-decoration:none;padding:6px 16px;display:inline-block}
+.btn{margin-top:16px;font-weight:bold;font-size:16px;padding:10px 24px}
+a:hover{color:var(--gold)}
+a:focus-visible,button:focus-visible{outline:2px dashed var(--gold)}
+.btn:active{border-color:var(--dark) var(--hi) var(--hi) var(--dark)}
+button.btn{font-family:inherit;cursor:pointer}
+ul{list-style:none}
+li{padding:8px 0;border-bottom:1px solid var(--win)}
+li:last-child{border:0}
+li b{color:var(--gold);display:block}
+footer{color:var(--dim);font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<nav class="tabs">
+  <a href="#ana">Ana sayfa</a>
+  <a href="#discord">Discord</a>
+  <a href="#kurallar">Kurallar</a>
+</nav>
+
+<section class="win" id="ana">
+  <h2>ARVELES 742</h2>
+  <div class="box">
+    <h1>ARVELES 742<br>NETWORK</h1>
+    <p>Sohbet ettiğimiz ufak çaplı(şimdilik) arkadaş ortamımız. Hepiniz davetlisiniz.</p>
+    <a class="btn" href="https://discord.gg/P56RvTQhaM" target="_blank" rel="noopener">Discord’a katıl</a>
+  </div>
+</section>
+
+<section class="win" id="discord">
+  <h2>Ulaşım bilgilerimiz.</h2>
+  <div class="box">
+    <ul>
+      <li><b>İnstagram, discord hesaplarımız</li>
+      <li><b>Efwocloud</b>742 Network Kurucusu +Sahibi Discord @abgexaissayah. Instagram @efwocloud. </li>
+      <li><b>Yagizkj</b>742 Yönetici Yardımcısı Discord @everythingisyourfault. Instagram @yagizkj</li>
+    </ul>
+    <a class="btn" href="https://discord.gg/P56RvTQhaM" target="_blank" rel="noopener">Sunucuya gir</a>
+    <button class="btn" id="kopya" type="button">Davet linkini kopyala</button>
+  </div>
+</section>
+
+<section class="win" id="kurallar">
+  <h2>Kurallar</h2>
+  <div class="box">
+    <ul>
+      <li><b>Saygılı ol</b>Toxiclik yapmayın samimiliğinizi koruyun.</li>
+      <li><b>Spam yapma</b>İzinsiz reklam ve flood yasak.</li>
+      <li><b>Sorumluluk</b>Yasal olmayan herhangi bir girişiminizden kendiniz sorumlusunuzdur.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>© 2026 ARVELES 742 NETWORK. Herhangi bir oyunun roleplay serverı değildir.</footer>
+</main>
+<script>
+var k=document.getElementById('kopya'),link='https://discord.gg/P56RvTQhaM';
+k.onclick=function(){
+  function hata(){prompt('Linki kopyala:',link)}
+  if(!navigator.clipboard)return hata();
+  navigator.clipboard.writeText(link).then(function(){k.textContent='Kopyalandı'},hata);
+};
+</script>
+
+<audio id="bgMusic" autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const music = document.getElementById("bgMusic");
+
+music.play().catch(() => {
+  document.addEventListener("click", () => {
+    music.play();
+  }, { once: true });
+});
+</script>
+</body>
+</html>
