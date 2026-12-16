@@ -5,93 +5,286 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ARVELES 742 NETWORK</title>
 <style>
-:root{--bg:#3e4637;--win:#4c5844;--dark:#282e22;--hi:#889180;--txt:#d8ded3;--dim:#a0aa95;--gold:#c4b550}
+:root{
+  --glass:rgba(160,205,240,.42);
+  --glass-edge:rgba(255,255,255,.75);
+  --dark-edge:rgba(20,50,90,.65);
+  --blue:#3c7fb1;
+  --txt:#1a2a3a;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--txt);font:15px/1.6 Verdana,Tahoma,sans-serif;padding:24px 12px}
-main{max-width:720px;margin:auto}
-.win,.btn,.tabs a{background:var(--win);border:2px solid;border-color:var(--hi) var(--dark) var(--dark) var(--hi)}
-.win{padding:10px;margin-bottom:16px}
-h2{font-size:14px;margin-bottom:10px}
-.box{background:var(--bg);border:2px solid;border-color:var(--dark) var(--hi) var(--hi) var(--dark);padding:18px}
-h1{font-size:clamp(28px,8vw,52px);line-height:1.1;color:var(--gold);text-shadow:3px 3px var(--dark);margin-bottom:12px}
-.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px}
-.tabs a,.btn{color:var(--txt);text-decoration:none;padding:6px 16px;display:inline-block}
-.btn{margin-top:16px;font-weight:bold;font-size:16px;padding:10px 24px}
-a:hover{color:var(--gold)}
-a:focus-visible,button:focus-visible{outline:2px dashed var(--gold)}
-.btn:active{border-color:var(--dark) var(--hi) var(--hi) var(--dark)}
-button.btn{font-family:inherit;cursor:pointer}
-ul{list-style:none}
-li{padding:8px 0;border-bottom:1px solid var(--win)}
-li:last-child{border:0}
-li b{color:var(--gold);display:block}
-footer{color:var(--dim);font-size:12px;text-align:center}
+html{scroll-behavior:smooth}
+body{
+  font:15px/1.6 "Segoe UI",Tahoma,Verdana,sans-serif;color:var(--txt);
+  min-height:100vh;padding:26px 14px 90px;
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 0%,rgba(255,255,255,.55),transparent 70%),
+    radial-gradient(ellipse 50% 35% at 85% 20%,rgba(190,240,255,.5),transparent 70%),
+    radial-gradient(ellipse 80% 50% at 50% 110%,rgba(10,60,120,.8),transparent 70%),
+    linear-gradient(160deg,#1e7bc0 0%,#2aa3d6 30%,#1a6fb0 60%,#0b3f7a 100%);
+  background-attachment:fixed;
+}
+/* aero ışık huzmeleri */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(115deg,transparent 30%,rgba(255,255,255,.12) 38%,transparent 46%),
+    linear-gradient(115deg,transparent 55%,rgba(255,255,255,.09) 60%,transparent 68%);
+}
+main{max-width:860px;margin:auto}
+
+/* ---- pencere ---- */
+.win{
+  position:relative;margin-bottom:34px;padding:0 8px 8px;border-radius:9px;
+  background:linear-gradient(180deg,rgba(255,255,255,.55) 0%,var(--glass) 14%,rgba(120,175,225,.38) 100%);
+  border:1px solid var(--dark-edge);
+  box-shadow:0 0 0 1px var(--glass-edge) inset,0 12px 40px rgba(0,30,70,.55);
+  backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3);
+  scroll-margin-top:20px;
+}
+/* cam parlama çizgisi */
+.win::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:38px;border-radius:9px 9px 0 0;
+  background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0));pointer-events:none;
+}
+.bar{display:flex;align-items:center;gap:8px;height:34px;position:relative}
+.bar .ico{width:16px;height:16px;border-radius:4px;background:radial-gradient(circle at 30% 30%,#fff,#6cc3ff 45%,#1a62a8);border:1px solid #124a80}
+.bar h2{
+  flex:1;font:400 14px "Segoe UI",sans-serif;color:#000;
+  text-shadow:0 0 6px #fff,0 0 10px #fff,0 0 14px #fff;
+}
+.ctrl{display:flex;border:1px solid var(--dark-edge);border-top:0;border-radius:0 0 6px 6px;overflow:hidden;
+  box-shadow:0 1px 0 rgba(255,255,255,.5) inset;margin-top:-1px;align-self:flex-start}
+.ctrl span{
+  width:28px;height:19px;display:grid;place-items:center;font-size:11px;font-weight:bold;color:#223;
+  background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(200,220,240,.5) 50%,rgba(150,185,220,.5) 51%,rgba(190,215,240,.6));
+  border-right:1px solid rgba(40,70,110,.4);
+}
+.ctrl span:last-child{width:44px;border:0;color:#fff;text-shadow:0 0 3px #400;
+  background:linear-gradient(180deg,#e9a79b,#d0553f 50%,#b92e16 51%,#d9674f)}
+
+.pane{
+  background:linear-gradient(180deg,#fff 0%,#f4f8fc 100%);
+  border:1px solid var(--dark-edge);border-radius:3px;padding:26px;
+  box-shadow:0 0 0 1px rgba(255,255,255,.6) inset;
+}
+
+/* ---- ana sayfa ---- */
+.hero{text-align:center;padding:10px 0 6px}
+h1{
+  font-size:clamp(34px,9vw,68px);line-height:1.05;font-weight:300;letter-spacing:-1px;color:#1b5e9b;
+  text-shadow:0 2px 0 #fff,0 4px 14px rgba(40,120,200,.45);
+}
+h1 b{font-weight:700;color:#0e3f73}
+h1 span{display:block;font-size:.4em;letter-spacing:8px;margin-top:8px;color:#3c7fb1}
+.hero p{max-width:480px;margin:18px auto 0;color:#456}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+
+/* ---- aero buton ---- */
+.btn{
+  font:14px "Segoe UI",Tahoma,sans-serif;color:#111;text-decoration:none;cursor:pointer;
+  padding:7px 22px;border-radius:4px;display:inline-block;
+  border:1px solid #707070;
+  background:linear-gradient(180deg,#f6f6f6 0%,#ebebeb 49%,#dcdcdc 50%,#cfcfcf 100%);
+  box-shadow:0 0 0 1px rgba(255,255,255,.85) inset;
+  transition:.15s;
+}
+.btn:hover{
+  border-color:#3c7fb1;
+  background:linear-gradient(180deg,#eaf6fd 0%,#d9f0fc 49%,#bee6fd 50%,#a7d9f5 100%);
+  box-shadow:0 0 0 1px rgba(255,255,255,.9) inset,0 0 8px rgba(80,170,240,.7);
+}
+.btn:active{background:linear-gradient(180deg,#c4e5f6,#98d1ef 50%,#68b3db 51%,#a2d9f4);border-color:#2c628b}
+.btn.def{border-color:#2c628b;box-shadow:0 0 0 1px rgba(255,255,255,.85) inset,0 0 6px rgba(70,170,255,.8)}
+a:focus-visible,button:focus-visible{outline:1px dotted #000;outline-offset:2px}
+
+/* ---- ulaşım ---- */
+.cols{display:grid;grid-template-columns:1fr auto;gap:22px;align-items:start}
+@media(max-width:780px){.cols{grid-template-columns:1fr}.widget{justify-self:center}}
+.person{
+  display:flex;gap:14px;align-items:center;padding:12px;margin-bottom:12px;border-radius:4px;
+  border:1px solid transparent;transition:.15s;
+}
+.person:hover{
+  border-color:#7da2ce;
+  background:linear-gradient(180deg,#fafcff,#ebf4fd 45%,#dcebfc 46%,#c1dbfc);
+  box-shadow:0 0 0 1px rgba(255,255,255,.8) inset;
+}
+.av{
+  flex:none;width:54px;height:54px;border-radius:6px;display:grid;place-items:center;
+  font-size:24px;font-weight:700;color:#fff;border:2px solid #fff;
+  background:linear-gradient(135deg,#6cc3ff,#1a62a8);
+  box-shadow:0 0 0 1px #5a7da3,0 2px 6px rgba(0,40,90,.4);
+}
+.person.two .av{background:linear-gradient(135deg,#9be37a,#2f8a2a)}
+.person b{display:block;font-size:16px;color:#0e3f73}
+.role{font-size:13px;color:#2c6aa3}
+.person small{display:block;color:#567;font-size:13px;word-break:break-all}
+.widget{border:1px solid var(--dark-edge);border-radius:3px;overflow:hidden;line-height:0;max-width:100%;
+  box-shadow:0 0 0 3px rgba(160,205,240,.6),0 4px 14px rgba(0,40,90,.4)}
+.widget iframe{max-width:100%;border:0}
+
+/* ---- kurallar ---- */
+.rules{display:grid;gap:12px}
+.rule{
+  display:flex;gap:14px;align-items:flex-start;padding:14px;border-radius:4px;
+  border:1px solid #c9d6e6;background:linear-gradient(180deg,#fff,#eef3f9);
+}
+.rule i{font-style:normal;font-size:28px;line-height:1}
+.rule b{display:block;color:#0e3f73}
+.rule p{color:#456;font-size:14px}
+
+footer{text-align:center;color:#fff;font-size:12px;text-shadow:0 1px 3px #012;margin-top:-6px}
+
+/* ---- görev çubuğu ---- */
+.taskbar{
+  position:fixed;left:0;right:0;bottom:0;height:46px;z-index:50;display:flex;align-items:center;gap:6px;padding:0 8px 0 4px;
+  background:linear-gradient(180deg,rgba(210,235,255,.65) 0%,rgba(110,160,210,.6) 45%,rgba(40,90,150,.72) 46%,rgba(70,125,185,.8) 100%);
+  border-top:1px solid rgba(255,255,255,.8);
+  box-shadow:0 -1px 0 rgba(20,50,90,.6),0 -6px 20px rgba(0,30,70,.4);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.orb{
+  flex:none;width:42px;height:42px;border-radius:50%;margin-top:-6px;display:grid;place-items:center;
+  text-decoration:none;font-size:20px;color:#fff;
+  background:radial-gradient(circle at 50% 12%,rgba(255,255,255,.9),rgba(255,255,255,0) 45%),
+             radial-gradient(circle at 50% 90%,#5be07e,#16813a 70%);
+  border:2px solid rgba(255,255,255,.75);
+  box-shadow:0 0 0 1px #0a3a1c,0 0 14px rgba(100,255,140,.6);
+  transition:.2s;
+}
+.orb:hover{filter:brightness(1.25);box-shadow:0 0 0 1px #0a3a1c,0 0 22px rgba(140,255,170,.95)}
+.tb{
+  display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;color:#fff;text-decoration:none;font-size:13px;
+  border-radius:4px;border:1px solid rgba(255,255,255,.35);text-shadow:0 1px 2px #012;
+  background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,.08) 50%,rgba(255,255,255,.02) 51%,rgba(255,255,255,.18));
+  transition:.15s;
+}
+.tb:hover{border-color:rgba(255,255,255,.9);box-shadow:0 0 10px rgba(160,220,255,.9) inset,0 0 8px rgba(120,200,255,.6)}
+.sp{flex:1}
+.tray{display:flex;align-items:center;gap:10px;color:#fff;font-size:12px;text-shadow:0 1px 2px #012;text-align:center;line-height:1.2}
+#muzik{background:none;border:0;font-size:16px;cursor:pointer;color:#fff;padding:4px}
+#muzik:hover{filter:drop-shadow(0 0 5px #bdf)}
+.end{width:8px;align-self:stretch;margin:-0px -8px 0 4px;border-left:1px solid rgba(255,255,255,.7);
+  background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,.1))}
+@media(max-width:560px){.tb span{display:none}.tray b{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-<nav class="tabs">
-  <a href="#ana">Ana sayfa</a>
-  <a href="#discord">Discord</a>
-  <a href="#kurallar">Kurallar</a>
-</nav>
 
-<section class="win" id="ana">
-  <h2>ARVELES 742</h2>
-  <div class="box">
-    <h1>ARVELES 742<br>NETWORK</h1>
-    <p>Sohbet ettiğimiz ufak çaplı(şimdilik) arkadaş ortamımız. Hepiniz davetlisiniz.</p>
-    <a class="btn" href="https://discord.gg/P56RvTQhaM" target="_blank" rel="noopener">Discord’a katıl</a>
-  </div>
-</section>
+  <section class="win" id="ana">
+    <div class="bar"><div class="ico"></div><h2>ARVELES 742 — Ana sayfa</h2>
+      <div class="ctrl"><span>–</span><span>□</span><span>✕</span></div></div>
+    <div class="pane hero">
+      <h1><b>ARVELES</b> 742<span>NETWORK</span></h1>
+      <p>Sohbet ettiğimiz ufak çaplı (şimdilik) arkadaş ortamımız. Hepiniz davetlisiniz.</p>
+      <div class="actions">
+        <a class="btn def" href="https://discord.gg/P56RvTQhaM" target="_blank" rel="noopener">Discord’a katıl</a>
+        <a class="btn" href="#kurallar">Kurallara göz at</a>
+      </div>
+    </div>
+  </section>
 
-<section class="win" id="discord">
-  <h2>Ulaşım bilgilerimiz.</h2>
-  <div class="box">
-    <ul>
-      <li><b>İnstagram, discord hesaplarımız</li>
-      <li><b>Efwocloud</b>742 Network Kurucusu +Sahibi Discord @abgexaissayah. Instagram @efwocloud. </li>
-      <li><b>Yagizkj</b>742 Yönetici Yardımcısı Discord @everythingisyourfault. Instagram @yagizkj</li>
-    </ul>
-    <a class="btn" href="https://discord.gg/P56RvTQhaM" target="_blank" rel="noopener">Sunucuya gir</a>
-    <button class="btn" id="kopya" type="button">Davet linkini kopyala</button>
-  </div>
-</section>
+  <section class="win" id="discord">
+    <div class="bar"><div class="ico"></div><h2>Ulaşım bilgilerimiz</h2>
+      <div class="ctrl"><span>–</span><span>□</span><span>✕</span></div></div>
+    <div class="pane">
+      <div class="cols">
+        <div>
+          <div class="person">
+            <div class="av">E</div>
+            <div>
+              <b>Efwocloud</b>
+              <span class="role">742 Network Kurucusu + Sahibi</span>
+              <small>Discord: @abgexaissayah</small>
+              <small>Instagram: @efwocloud</small>
+            </div>
+          </div>
+          <div class="person two">
+            <div class="av">Y</div>
+            <div>
+              <b>Yagizkj</b>
+              <span class="role">742 Yönetici Yardımcısı</span>
+              <small>Discord: @everythingisyourfault</small>
+              <small>Instagram: @yagizkj</small>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+            <a class="btn def" href="https://discord.gg/P56RvTQhaM" target="_blank" rel="noopener">Sunucuya gir</a>
+            <button class="btn" id="kopya" type="button">Davet linkini kopyala</button>
+          </div>
+        </div>
+        <div class="widget">
+          <iframe src="https://discord.com/widget?id=1551257521333862490&theme=dark" width="350" height="500" allowtransparency="true" frameborder="0" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<section class="win" id="kurallar">
-  <h2>Kurallar</h2>
-  <div class="box">
-    <ul>
-      <li><b>Saygılı ol</b>Toxiclik yapmayın samimiliğinizi koruyun.</li>
-      <li><b>Spam yapma</b>İzinsiz reklam ve flood yasak.</li>
-      <li><b>Sorumluluk</b>Yasal olmayan herhangi bir girişiminizden kendiniz sorumlusunuzdur.</li>
-    </ul>
-  </div>
-</section>
+  <section class="win" id="kurallar">
+    <div class="bar"><div class="ico"></div><h2>Kurallar</h2>
+      <div class="ctrl"><span>–</span><span>□</span><span>✕</span></div></div>
+    <div class="pane">
+      <div class="rules">
+        <div class="rule"><i>🤝</i><div><b>Saygılı ol</b><p>Toxiclik yapmayın, samimiliğinizi koruyun.</p></div></div>
+        <div class="rule"><i>🚫</i><div><b>Spam yapma</b><p>İzinsiz reklam ve flood yasak.</p></div></div>
+        <div class="rule"><i>⚖️</i><div><b>Sorumluluk</b><p>Yasal olmayan herhangi bir girişiminizden kendiniz sorumlusunuzdur.</p></div></div>
+      </div>
+    </div>
+  </section>
 
-<footer>© 2026 ARVELES 742 NETWORK. Herhangi bir oyunun roleplay serverı değildir.</footer>
+  <footer>© 2026 ARVELES 742 NETWORK. Herhangi bir oyunun roleplay serverı değildir.</footer>
 </main>
-<script>
-var k=document.getElementById('kopya'),link='https://discord.gg/P56RvTQhaM';
-k.onclick=function(){
-  function hata(){prompt('Linki kopyala:',link)}
-  if(!navigator.clipboard)return hata();
-  navigator.clipboard.writeText(link).then(function(){k.textContent='Kopyalandı'},hata);
-};
-</script>
+
+<div class="taskbar">
+  <a class="orb" href="https://discord.gg/P56RvTQhaM" target="_blank" rel="noopener" title="Discord’a katıl">⊞</a>
+  <a class="tb" href="#ana">🏠 <span>Ana sayfa</span></a>
+  <a class="tb" href="#discord">💬 <span>Discord</span></a>
+  <a class="tb" href="#kurallar">📋 <span>Kurallar</span></a>
+  <div class="sp"></div>
+  <div class="tray">
+    <button id="muzik" type="button" aria-label="Müziği aç/kapat" title="Müzik">🔊</button>
+    <div><b id="saat">--:--</b><br><span id="tarih"></span></div>
+  </div>
+  <div class="end"></div>
+</div>
 
 <audio id="bgMusic" autoplay loop>
   <source src="music.mp3" type="audio/mpeg">
 </audio>
 
 <script>
-const music = document.getElementById("bgMusic");
+var link='https://discord.gg/P56RvTQhaM';
+var k=document.getElementById('kopya');
+k.onclick=function(){
+  function hata(){prompt('Linki kopyala:',link)}
+  if(!navigator.clipboard)return hata();
+  navigator.clipboard.writeText(link).then(function(){
+    k.textContent='Kopyalandı ✓';
+    setTimeout(function(){k.textContent='Davet linkini kopyala'},2000);
+  },hata);
+};
 
-music.play().catch(() => {
-  document.addEventListener("click", () => {
-    music.play();
-  }, { once: true });
+var music=document.getElementById('bgMusic'),m=document.getElementById('muzik');
+function ikon(){m.textContent=music.paused?'🔇':'🔊'}
+music.play().then(ikon).catch(function(){
+  ikon();
+  document.addEventListener('click',function(){music.play().then(ikon)},{once:true});
 });
+m.onclick=function(e){
+  e.stopPropagation();
+  music.paused?music.play():music.pause();
+  setTimeout(ikon,50);
+};
+
+function saat(){
+  var d=new Date();
+  document.getElementById('saat').textContent=d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+  document.getElementById('tarih').textContent=d.toLocaleDateString('tr-TR');
+}
+saat();setInterval(saat,15000);
 </script>
 </body>
 </html>
